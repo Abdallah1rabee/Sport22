@@ -55,7 +55,7 @@ header form{margin-inline-start:auto}header input[type=search]{width:9.5rem;max-
 article{padding:28px 0 40px}.tag{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
 h1{font-family:'Cairo',sans-serif;font-weight:800;font-size:32px;line-height:1.5;margin:6px 0 10px}
 .by{color:var(--muted);font-size:15px;margin-bottom:18px}figure{margin:0 0 22px}
-figcaption{color:var(--muted);font-size:14px;margin-top:6px}figure img{width:100%;height:auto;border-radius:14px;display:block}
+h2{font-size:1.3em;margin:28px 0 6px;line-height:1.5}figcaption{color:var(--muted);font-size:14px;margin-top:6px}figure img{width:100%;height:auto;border-radius:14px;display:block}
 p{font-size:19px;margin:0 0 18px}a{color:var(--accent)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px 0 40px}
 h2{font-family:'Cairo',sans-serif;font-size:20px;margin:24px 0 10px}.refs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -72,7 +72,7 @@ for a in arts:
           "publisher":{"@type":"Organization","name":"SPORT 22"},"mainEntityOfPage":url,"inLanguage":"ar"}
     if img: ld["image"] = [img]
     pl = [p for p in a['body'].split('\n\n') if p.strip()]
-    els = [f'<p>{inline(p)}</p>' for p in pl]
+    els = [(f'<h2>{e(p.strip()[2:].strip())}</h2>' if p.strip().startswith('## ') else f'<p>{inline(p)}</p>') for p in pl]
     def figx(path, cap):
         return f'<figure><img src="{e(BASE + path)}" alt="{e(cap or a["title"])}" width="760" loading="lazy">' + (f'<figcaption>{e(cap)}</figcaption>' if cap else '') + '</figure>'
     if a.get('preImg'): els.insert(max(1, len(els) - 1), figx(a['preImg'], a.get('preCap')))

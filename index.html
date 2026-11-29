@@ -121,6 +121,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .article { max-width: 42rem; padding-top: 26px; }
 .article h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4.8vw, 2.7rem); line-height: 1.4; margin: 4px 0 8px; text-wrap: balance; }
 .article .meta { margin-bottom: 22px; }
+.article h2.sub { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.5; margin: 28px 0 6px; text-wrap: balance; }
 .article p { margin: 0 0 1.1em; font-size: 1.1875rem; line-height: 2; }
 .article p.first { font-weight: 500; font-size: 1.25rem; }
 .install { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; background: var(--surface); border: 1.5px solid var(--line); border-inline-start: 6px solid var(--accent); padding: 10px 14px; margin-block: 12px; font-size: .9375rem; }
@@ -1012,7 +1013,7 @@ figure.inl img { display: block; width: 100%; height: auto; max-height: 560px; o
       figEl(a, false),
       (function () {
         var cut = ps.findIndex(function (p, i) { return i > 0 && /^اقرأ أيضًا/.test(p); });
-        var els = ps.map(function (p, i) { return h('p', { class: i === 0 ? 'first' : null }, linkify(p)); });
+        var els = ps.map(function (p, i) { return /^##\s+/.test(p) ? h('h2', { class: 'sub' }, p.replace(/^##\s+/, '')) : h('p', { class: i === 0 ? 'first' : null }, linkify(p)); });
         if (cut < 0) cut = els.length;
         els.splice(cut, 0, a.preview ? null : quizBanner(true));
         var preAt = Math.max(1, cut - 1);
