@@ -544,7 +544,7 @@ textarea { min-height:240px; resize:vertical; }
     try { localStorage.setItem('s22-author', author); } catch (e) {}
     var b = $('#bPub'); b.disabled = true; msg($('#pubMsg'), '', '');
     var id = editing ? editing.id : newId(), ts = db.collection('live_imgs');
-    var doc = { cat: $('#fCat').value, title: title, author: author, body: body, by: user.email, date: editing ? editing.date : Date.now(), links: readLinks(), video: vid,
+    var doc = { cat: $('#fCat').value, title: title, author: author, body: body, by: editing && editing.by ? editing.by : user.email, date: editing ? editing.date : Date.now(), links: readLinks(), video: vid,
       extra: galChanged ? G.length : (editing ? (editing.extra || 0) : 0), image: editing ? (editing.image || '') : '', hasFull: editing ? !!editing.hasFull : false,
       cap: $('#fCap').value.trim(), midAt: S.mid.has ? Math.min(S.mid.at, nParas()) : 0, midCap: S.mid.has ? S.mid.cap.trim() : '', pre: S.pre.has ? 1 : 0, preCap: S.pre.has ? S.pre.cap.trim() : '' };
     var p = Promise.resolve();
@@ -618,7 +618,7 @@ textarea { min-height:240px; resize:vertical; }
       var n = 0;
       qs.forEach(function (d) {
         var x = d.data(); x.id = d.id; n++;
-        var mine = x.by === user.email || user.email === OWNER;
+        var mine = true; /* كل المحررين لهم نفس الصلاحيات */
         var row = document.createElement('div'); row.className = 'item';
         var l = document.createElement('div');
         var t = document.createElement('div'); t.className = 't'; t.textContent = x.title;

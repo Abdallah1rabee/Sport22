@@ -69,8 +69,8 @@ service cloud.firestore {
     match /live_articles/{id} {
       allow read: if true;
       allow create: if isEditor() && id.matches('^n[a-z0-9]{4,24}$') && okArt(request.resource.data) && request.resource.data.author is string && request.resource.data.author.size() > 0 && request.resource.data.author.size() <= 60 && request.resource.data.by == request.auth.token.email;
-      allow update: if isEditor() && (resource.data.by == request.auth.token.email || isOwner()) && okArt(request.resource.data) && request.resource.data.by == resource.data.by && request.resource.data.date == resource.data.date;
-      allow delete: if isEditor() && (resource.data.by == request.auth.token.email || isOwner());
+      allow update: if isEditor() && okArt(request.resource.data) && request.resource.data.by == resource.data.by && request.resource.data.date == resource.data.date;
+      allow delete: if isEditor();
     }
     match /live_imgs/{id} {
       allow read: if true;
